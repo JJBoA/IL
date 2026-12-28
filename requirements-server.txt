@@ -1,0 +1,12 @@
+# Install a matched torch / torchvision pair separately for the server GPU.
+# This list covers the compositional experiment only.
+numpy==1.26.4
+scipy==1.13.1
+opencv-python-headless==4.9.0.80
+scikit-image==0.24.0
+pillow==10.4.0
+einops==0.8.2
+tqdm==4.66.5
+PyYAML==6.0.1
+lmdb>=1.4.1,<2
+remotezip==0.12.6

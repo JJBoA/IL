@@ -547,6 +547,15 @@ class RestormerAdapters(nn.Module):
         print(f"Trainable adapter parameters in current adapter set:")
         print(f"{sum(p.numel() for p in self.cur_adapter.parameters()):,}")
 
+    def prototype_embedding(self, image):
+        """RwF encoder_level1[-1] descriptor without running the decoder or adapters."""
+        x = self.patch_embed(image)
+        for block in self.encoder_level1:
+            x = block(x)
+        mean = F.normalize(x.mean(dim=(2, 3)), dim=1)
+        std = F.normalize(x.flatten(2).std(dim=2), dim=1)
+        return F.normalize(torch.cat((mean, std), dim=1), dim=1)
+
     def forward(self, inp_img, adapter_id=-1):
         """
         adapter_id=-1: backbone only, no adapter

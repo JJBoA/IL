@@ -1,5 +1,7 @@
 # Restoring Without Forgetting: Continual Learning Across Image Degradations
 
+> **本仓库扩展** 见 [单退化增量训练与自适应双专家复原](COMPOSITIONAL.md)，包含训练、盲推理、消融和组合遗忘评测。下文为原始 RwF 方法及其复现流程。
+
 > BMVC 2026 &nbsp;|&nbsp; Alif Ashrafee, Bartosz Krawczyk &nbsp;|&nbsp; Rochester Institute of Technology
 
 Official implementation of **RwF (Restoring without Forgetting)**, a parameter-efficient framework for continual multi-degradation image restoration.
